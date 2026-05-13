@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es-AR" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PawMatch | Encontrá un hogar. Salvá una vida 🐾</title>
+  <meta name="description"
+    content="Adoptá mascotas cerca tuyo o ayudá a encontrarlas cuando se pierden. +10.000 mascotas publicadas en Argentina.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Nunito+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- STICKY HEADER -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <img src="https://res.cloudinary.com/dqsacd9ez/image/upload/v1776962385/PawMatch_upljxz.png" alt="PawMatch Logo"
+          height="38">
+      </a>
+      <div class="nav-links">
+        <a href="#adopcion">Adopción</a>
+        <a href="#perdidos">Mascotas Perdidas</a>
+        <a href="#matches">Matches</a>
+        <a href="#patitas">Patitas</a>
+      </div>
+      <div class="nav-actions">
+        <a href="#adopcion" class="btn-outline-sm">Publicar mascota</a>
+        <a href="#descargar" class="btn-primary-sm">Ver adopciones</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menú">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#adopcion">Adopción</a>
+      <a href="#perdidos">Mascotas Perdidas</a>
+      <a href="#matches">Matches</a>
+      <a href="#patitas">Patitas</a>
+      <a href="#descargar" class="btn-primary-sm" style="text-align:center;margin-top:8px">Ver adopciones</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-blobs">
+      <div class="blob blob-1"></div>
+      <div class="blob blob-2"></div>
+      <div class="blob blob-3"></div>
+    </div>
+    <div class="hero-inner">
+      <div class="hero-text" data-aos="fade-right" data-aos-duration="900">
+        <div class="hero-badge">
+          <span class="pulse-dot"></span> La app de mascotas #1 en Argentina
+        </div>
+        <h1>Encontrá un hogar.<br><span class="gradient-text">Salvá una vida 🐾</span></h1>
+        <p class="hero-sub">Adoptá mascotas cerca tuyo o ayudá a encontrarlas cuando se pierden.</p>
+        <div class="hero-ctas">
+          <a href="#adopcion" class="btn-hero-primary">
+            <i class="bi bi-search-heart"></i> Ver mascotas en adopción
+          </a>
+          <a href="#adopcion" class="btn-hero-secondary">
+            <i class="bi bi-plus-circle"></i> Publicar mascota
+          </a>
+        </div>
+        <p class="trust-line"><i class="bi bi-patch-check-fill"></i>Comunidad activa
+          cerca tuyo</p>
+        <div class="store-badges">
+          <a href="https://apps.apple.com/ar/app/pawmatch/id6763360659" class="store-badge" target="_blank" rel="noopener">
+            <i class="bi bi-apple"></i>
+            <span><small>Disponible en</small><strong>App Store</strong></span>
+          </a>
+          <a href="https://play.google.com/store/apps/details?id=com.pawmatch.com&hl=es" class="store-badge" target="_blank" rel="noopener">
+            <i class="bi bi-google-play"></i>
+            <span><small>Disponible en</small><strong>Google Play</strong></span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-visual" data-aos="fade-up" data-aos-duration="1100" data-aos-delay="100">
+        <div class="hero-glow"></div>
+        <div class="phone-shell">
+          <div class="phone-notch"></div>
+          <img src="assets/hero_hero.png" alt="Mascota adoptada feliz con su dueño" class="phone-img">
+          <div class="phone-overlay-card">
+            <img src="assets/pet_dog1.png" alt="Perro en adopción" class="overlay-pet-img">
+            <div class="overlay-info">
+              <strong>Rocko, 2 años</strong>
+              <span><i class="bi bi-geo-alt-fill"></i> A 1.2 km de vos</span>
+              <span class="badge-adopcion">En adopción ❤️</span>
+            </div>
+            <div class="overlay-heart"><i class="bi bi-heart-fill"></i></div>
+          </div>
+        </div>
+        <div class="floating-card fc-right" data-aos="fade-left" data-aos-delay="500">
+          <div class="fc-icon green"><i class="bi bi-check-circle-fill"></i></div>
+          <div><strong>¡Match!</strong><small>Rocko encontró familia 🎉</small></div>
+        </div>
+        <div class="floating-card fc-left" data-aos="fade-right" data-aos-delay="600">
+          <div class="fc-icon orange"><i class="bi bi-broadcast"></i></div>
+          <div><strong>Alerta activa</strong><small>Perro perdido en Palermo</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="wave-divider">
+      <svg viewBox="0 0 1200 80" preserveAspectRatio="none">
+        <path d="M0,40 C300,80 900,0 1200,40 L1200,80 L0,80 Z" fill="#fff" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- SECCION 1: ADOPCION -->
+  <section id="adopcion" class="section section-white">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Adopción Responsable</span>
+        <h2>Adoptar cambia vidas ❤️</h2>
+        <p>Encontrá perros y gatos que buscan un hogar cerca tuyo.<br>Filtrá por ubicación, edad y tamaño y conectate
+          directamente.</p>
+      </div>
+      <div class="features-row" data-aos="fade-up" data-aos-delay="100">
+        <div class="feature-chip"><i class="bi bi-geo-alt-fill"></i> Mascotas cerca tuyo</div>
+        <div class="feature-chip"><i class="bi bi-chat-dots-fill"></i> Contacto directo con el dueño</div>
+        <div class="feature-chip"><i class="bi bi-lightning-charge-fill"></i> Publicaciones simples</div>
+      </div>
+      <div class="pet-cards-grid" data-aos="fade-up" data-aos-delay="150">
+        <div class="pet-card">
+          <div class="pet-card-img-wrap">
+            <img src="assets/pet_dog1.png" alt="Rocko perro en adopción">
+            <span class="pet-badge">En adopción</span>
+          </div>
+          <div class="pet-card-info">
+            <h4>Rocko</h4>
+            <p><i class="bi bi-geo-alt"></i> 1.2 km · Mestizo · 2 años</p>
+            <button class="btn-adopt">Me interesa <i class="bi bi-heart"></i></button>
+          </div>
+        </div>
+        <div class="pet-card featured">
+          <div class="pet-card-img-wrap">
+            <img src="assets/pet_cat1.png" alt="Mochi gato en adopción">
+            <span class="pet-badge">En adopción</span>
+            <span class="pet-badge-featured">⭐ Destacado</span>
+          </div>
+          <div class="pet-card-info">
+            <h4>Mochi</h4>
+            <p><i class="bi bi-geo-alt"></i> 0.8 km · Atigrado · 1 año</p>
+            <button class="btn-adopt">Me interesa <i class="bi bi-heart"></i></button>
+          </div>
+        </div>
+        <div class="pet-card">
+          <div class="pet-card-img-wrap">
+            <img src="assets/pet_dog2.png" alt="Bruno perro en adopción">
+            <span class="pet-badge">En adopción</span>
+          </div>
+          <div class="pet-card-info">
+            <h4>Bruno</h4>
+            <p><i class="bi bi-geo-alt"></i> 3.1 km · Border Collie · 3 años</p>
+            <button class="btn-adopt">Me interesa <i class="bi bi-heart"></i></button>
+          </div>
+        </div>
+      </div>
+      <div class="section-cta" data-aos="fade-up" data-aos-delay="200">
+        <a href="#descargar" class="btn-primary-lg">Explorar adopciones <i class="bi bi-arrow-right"></i></a>
+        <p class="emotional-line">"Una segunda oportunidad puede cambiarlo todo"</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCION 2: MASCOTAS PERDIDAS -->
+  <section id="perdidos" class="section section-warm">
+    <div class="container">
+      <div class="split-grid">
+        <div class="split-text" data-aos="fade-right">
+          <span class="section-tag alert-tag"><span class="ping"></span> Alerta en tiempo real</span>
+          <h2>Cuando se pierde,<br>la comunidad actúa 📍</h2>
+          <p>Recibí alertas en tiempo real cuando se pierde una mascota cerca.<br>Publicá en segundos y llegá a miles de
+            personas.</p>
+          <ul class="feature-list">
+            <li><i class="bi bi-bell-fill"></i>
+              <div><strong>Alertas por ubicación</strong><span>Notificamos a personas cercanas automáticamente</span>
+              </div>
+            </li>
+            <li><i class="bi bi-map-fill"></i>
+              <div><strong>Mapa en tiempo real</strong><span>Visualizá avistamientos al instante</span></div>
+            </li>
+            <li><i class="bi bi-lightning-charge-fill"></i>
+              <div><strong>Publicación rápida</strong><span>Sube foto y datos en menos de 30 segundos</span></div>
+            </li>
+          </ul>
+          <div class="highlight-box">
+            <i class="bi bi-broadcast-pin"></i>
+            <span>Podés ampliar el alcance de tu alerta a más kilómetros con <strong>Patitas</strong> 🐾</span>
+          </div>
+          <div class="split-btns">
+            <a href="#descargar" class="btn-alert">Publicar mascota perdida</a>
+            <a href="#descargar" class="btn-outline-dark">Ver alertas cerca</a>
+          </div>
+        </div>
+        <div class="split-visual" data-aos="zoom-in" data-aos-duration="900">
+          <div class="map-mockup">
+            <img src="assets/mapa.png" alt="Mapa de mascotas perdidas cercanas" class="map-image">
+            <div class="map-overlay-pins">
+              <div class="lf-pin lf-pin-1"><i class="bi bi-geo-alt-fill"></i><span>Hace 5 min</span></div>
+              <div class="lf-pin lf-pin-2"><i class="bi bi-geo-alt-fill"></i><span>Hace 12 min</span></div>
+              <div class="lf-pin lf-pin-3"><i class="bi bi-geo-alt-fill"></i><span>Hace 1h</span></div>
+            </div>
+            <div class="map-alert-card">
+              <img src="assets/pet_dog2.png" alt="Perro perdido" class="map-pet-img">
+              <div>
+                <strong>¡Bruno perdido!</strong>
+                <small><i class="bi bi-broadcast"></i> 847 personas notificadas</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCION 3: MATCHES -->
+  <section id="matches" class="section section-dark-gradient">
+    <div class="container">
+      <div class="split-grid reverse">
+        <div class="swipe-demo" data-aos="fade-right" data-aos-duration="900">
+          <div class="swipe-stack">
+            <div class="swipe-card sc-back">
+              <img src="assets/pet_cat1.png" alt="Mochi gato">
+              <div class="swipe-info"><strong>Mochi</strong><small>0.8 km</small></div>
+            </div>
+            <div class="swipe-card sc-front">
+              <img src="assets/pet_dog1.png" alt="Rocko perro">
+              <div class="swipe-info"><strong>Rocko</strong><small>1.2 km</small></div>
+              <div class="swipe-actions">
+                <button class="swipe-no"><i class="bi bi-x-lg"></i></button>
+                <button class="swipe-super" aria-label="Enviar Superlike"><i class="bi bi-star-fill"></i></button>
+                <button class="swipe-yes"><i class="bi bi-heart-fill"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="match-explosion" id="matchAnim">
+            <span>💘 ¡Es un Match!</span>
+          </div>
+          <div class="superlike-pop" id="superlikeAnim">
+            <span><i class="bi bi-star-fill"></i> Superlike enviado</span>
+          </div>
+        </div>
+        <div class="split-text light-text" data-aos="fade-left">
+          <span class="section-tag pink-tag">Matches</span>
+          <h2>Deslizá. Conectá.<br>Hacé match 💘</h2>
+          <p>Descubrí mascotas cerca tuyo. Si ambos dan like, se abre el chat entre dueños.</p>
+          <ul class="feature-list light">
+            <li><i class="bi bi-phone-flip"></i>
+              <div><strong>Swipe tipo Tinder</strong><span>Deslizá para explorar mascotas cercanas</span></div>
+            </li>
+            <li><i class="bi bi-lightning-charge-fill"></i>
+              <div><strong>Match automático</strong><span>Cuando ambos dan like, se activa el chat</span></div>
+            </li>
+            <li><i class="bi bi-chat-heart-fill"></i>
+              <div><strong>Chat privado</strong><span>Comunicación segura entre dueños</span></div>
+            </li>
+            <li><i class="bi bi-star-fill"></i>
+              <div><strong>Superlike con Patitas</strong><span>Destacá tu interés y aparecé primero en la bandeja del dueño</span></div>
+            </li>
+          </ul>
+          <a href="#descargar" class="btn-primary-lg pink">Empezar a hacer match <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCION 4: PATITAS (MONETIZACION) -->
+  <section id="patitas" class="section section-white">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag gold-tag">Premium</span>
+        <h2>Potenciá tus resultados<br>con Patitas 🐾</h2>
+        <p>Usá Patitas para destacar tus publicaciones y llegar a más personas.</p>
+      </div>
+      <div class="patitas-grid" data-aos="fade-up" data-aos-delay="100">
+        <div class="patita-card">
+          <div class="patita-icon"><i class="bi bi-star-fill"></i></div>
+          <h4>Destacar mascotas</h4>
+          <p>Tu publicación aparece primero en los resultados y tiene un badge especial</p>
+        </div>
+        <div class="patita-card featured-card">
+          <div class="patita-icon gold"><i class="bi bi-broadcast-pin"></i></div>
+          <h4>Alertas a mayor distancia</h4>
+          <p>Expandí el alcance de tu alerta de pérdida a 10, 20 o 50 km</p>
+          <span class="popular-badge">Más popular</span>
+        </div>
+        <div class="patita-card">
+          <div class="patita-icon"><i class="bi bi-eye-fill"></i></div>
+          <h4>Ver quién te dio like</h4>
+          <p>Descubrí qué mascotas ya dieron like al tuyo antes del match</p>
+        </div>
+      </div>
+      <div class="patitas-cta" data-aos="fade-up" data-aos-delay="200">
+        <a href="#descargar" class="btn-gold">
+          <i class="bi bi-coin"></i> Comprar Patitas
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCION 5: SOCIAL PROOF -->
+  <section id="comunidad" class="section section-soft">
+    <div class="container">
+      <div class="section-header" data-aos="fade-up">
+        <span class="section-tag">Comunidad</span>
+        <h2>Una comunidad que ayuda</h2>
+        <p>Miles de personas que eligieron hacer la diferencia</p>
+      </div>
+      <div class="stats-row" data-aos="fade-up" data-aos-delay="100">
+        <div class="stat-card">
+          <span class="stat-num" data-target="10000">0</span><span class="stat-suffix">+</span>
+          <p>Mascotas publicadas</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="3200">0</span><span class="stat-suffix">+</span>
+          <p>Adopciones exitosas</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="1850">0</span><span class="stat-suffix">+</span>
+          <p>Mascotas encontradas</p>
+        </div>
+        <div class="stat-card">
+          <span class="stat-num" data-target="25000">0</span><span class="stat-suffix">+</span>
+          <p>Usuarios activos</p>
+        </div>
+      </div>
+      <div class="testimonials-grid" data-aos="fade-up" data-aos-delay="200">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Adopté a Rocko a través de PawMatch y cambió mi vida para siempre. El proceso fue tan simple y el
+            contacto con el dueño anterior fue directo y cálido."</p>
+          <div class="testi-user">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#ff7a00,#ff4e8a)">S</div>
+            <div><strong>Sofía M.</strong><small>Adoptó a Rocko 🐶 · Palermo</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card featured-testi">
+          <div class="stars">★★★★★</div>
+          <p>"Mi gato Simón se perdió un viernes a la noche. Publiqué en PawMatch y al otro día ya había 300 personas
+            alertadas. Lo encontramos en 18 horas gracias a la comunidad."</p>
+          <div class="testi-user">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#ff4e8a,#c026d3)">R</div>
+            <div><strong>Rodrigo P.</strong><small>Encontró a Simón 🐱 · Villa Crespo</small></div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Usé Patitas para ampliar la búsqueda de mi perro y fue clave. La app es increíble, la comunidad realmente
+            responde. Los amantes de animales existimos y somos muchos."</p>
+          <div class="testi-user">
+            <div class="testi-avatar" style="background:linear-gradient(135deg,#f97316,#eab308)">M</div>
+            <div><strong>Martina L.</strong><small>Usuaria Premium 🐾 · Belgrano</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="descargar" class="section final-cta">
+    <div class="container">
+      <div class="cta-card" data-aos="zoom-in">
+        <div class="cta-blobs">
+          <div class="cta-blob cb1"></div>
+          <div class="cta-blob cb2"></div>
+        </div>
+        <div class="cta-content">
+          <h2>Sumate a PawMatch hoy</h2>
+          <p>Adoptá, ayudá y conectá con amantes de los animales cerca tuyo.</p>
+          <div class="cta-btns">
+            <a href="https://apps.apple.com/ar/app/pawmatch/id6763360659" class="btn-store-cta" target="_blank" rel="noopener">
+              <i class="bi bi-apple"></i>
+              <div><small>Descargar en</small><strong>App Store</strong></div>
+            </a>
+            <a href="https://play.google.com/store/apps/details?id=com.pawmatch.com&hl=es" class="btn-store-cta" target="_blank" rel="noopener">
+              <i class="bi bi-google-play"></i>
+              <div><small>Descargar en</small><strong>Google Play</strong></div>
+            </a>
+          </div>
+          <a href="#adopcion" class="btn-ghost-white">Empezar ahora <i class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="https://res.cloudinary.com/dqsacd9ez/image/upload/v1776962385/PawMatch_2_wzj2kr.png" alt="PawMatch"
+            height="36">
+          <p>La app que conecta mascotas con familias amorosas en Argentina.</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a href="#" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+            <a href="#" aria-label="Twitter/X"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          </div>
+        </div>
+        <div class="footer-links">
+          <h5>Explorar</h5>
+          <a href="#adopcion">Adopción</a>
+          <a href="#perdidos">Mascotas Perdidas</a>
+          <a href="#matches">Matches</a>
+          <a href="#patitas">Patitas Premium</a>
+        </div>
+        <div class="footer-links">
+          <h5>Legal</h5>
+          <a href="terminos.html">Términos y Condiciones</a>
+          <a href="privacidad.html">Política de Privacidad</a>
+          <a href="comunidad.html">Reglas de la Comunidad</a>
+          <a href="child-safety-standards.html">Child Safety Standards</a>
+        </div>
+        <div class="footer-links">
+          <h5>Contacto</h5>
+          <a href="mailto:soporte@pawmatch.app"><i class="bi bi-envelope"></i> soporte@pawmatch.app</a>
+          <a href="soporte/"><i class="bi bi-life-preserver"></i> Soporte</a>
+          <a href="#"><i class="bi bi-instagram"></i> @pawmatch.ar</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 PawMatch Argentina.<i class="bi bi-heart-fill" style="color:#ff4e8a"></i></span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CTA -->
+  <a href="#adopcion" class="floating-cta" id="floatingCta">
+    <i class="bi bi-search-heart"></i> Ver adopciones
+  </a>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ once: true, offset: 60, duration: 800, easing: "ease-out-cubic" });
+
+    // Navbar scroll
+    const navbar = document.getElementById("navbar");
+    window.addEventListener("scroll", () => {
+      navbar.classList.toggle("scrolled", window.scrollY > 40);
+      document.getElementById("floatingCta").classList.toggle("visible", window.scrollY > 400);
+    });
+
+    // Hamburger
+    document.getElementById("hamburger").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("open");
+    });
+
+    // Counter animation
+    const counters = document.querySelectorAll(".stat-num");
+    const animateCounters = () => {
+      counters.forEach(counter => {
+        const target = +counter.dataset.target;
+        const duration = 1800;
+        const step = target / (duration / 16);
+        let current = 0;
+        const update = () => {
+          current = Math.min(current + step, target);
+          counter.textContent = Math.floor(current).toLocaleString("es-AR");
+          if (current < target) requestAnimationFrame(update);
+        };
+        update();
+      });
+    };
+    const statsSection = document.getElementById("comunidad");
+    const statsObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) { animateCounters(); statsObserver.disconnect(); }
+    }, { threshold: 0.3 });
+    if (statsSection) statsObserver.observe(statsSection);
+
+    // Swipe card match animation
+    const swipeFront = document.querySelector(".sc-front");
+    const matchAnim = document.getElementById("matchAnim");
+    const superlikeAnim = document.getElementById("superlikeAnim");
+    if (swipeFront) {
+      document.querySelector(".swipe-yes")?.addEventListener("click", () => {
+        swipeFront.style.transform = "translateX(120%) rotate(20deg)";
+        swipeFront.style.opacity = "0";
+        setTimeout(() => { matchAnim.classList.add("show"); }, 400);
+        setTimeout(() => {
+          matchAnim.classList.remove("show");
+          swipeFront.style.transform = "";
+          swipeFront.style.opacity = "";
+        }, 2200);
+      });
+      document.querySelector(".swipe-no")?.addEventListener("click", () => {
+        swipeFront.style.transform = "translateX(-120%) rotate(-20deg)";
+        swipeFront.style.opacity = "0";
+        setTimeout(() => {
+          swipeFront.style.transform = "";
+          swipeFront.style.opacity = "";
+        }, 700);
+      });
+      document.querySelector(".swipe-super")?.addEventListener("click", () => {
+        superlikeAnim?.classList.add("show");
+        swipeFront.style.transform = "translateY(-18px) rotate(0deg) scale(1.03)";
+        setTimeout(() => {
+          superlikeAnim?.classList.remove("show");
+          swipeFront.style.transform = "";
+        }, 1400);
+      });
+    }
+
+    // Pet card hover heart
+    document.querySelectorAll(".btn-adopt").forEach(btn => {
+      btn.addEventListener("click", function () {
+        this.innerHTML = "Guardado <i class='bi bi-heart-fill' style='color:#ff4e8a'></i>";
+        this.style.background = "#fff0f5";
+        this.style.color = "#ff4e8a";
+      });
+    });
+
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificar cuenta · PawMatch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito Sans', Arial, sans-serif;
+      background: #F9F5F1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 28px;
+      box-shadow: 0 12px 48px rgba(0, 0, 0, 0.08);
+      max-width: 440px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #FF7A1A, #FF5B45);
+      padding: 32px;
+      text-align: center;
+    }
+
+    .card-header img { height: 40px; width: auto; }
+
+    .card-body {
+      padding: 36px 32px 32px;
+      text-align: center;
+    }
+
+    .icon-wrap {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .icon-wrap svg { width: 36px; height: 36px; }
+
+    .icon-loading { background: #FFF3E0; }
+    .icon-loading svg { color: #FF7A1A; animation: spin 1s linear infinite; }
+    .icon-success { background: #ECFDF5; }
+    .icon-success svg { color: #059669; }
+    .icon-error   { background: #FEF2F2; }
+    .icon-error   svg { color: #DC2626; }
+
+    @keyframes spin {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 900;
+      color: #1A1208;
+      margin-bottom: 10px;
+    }
+
+    p {
+      font-size: 14px;
+      color: #6B7280;
+      line-height: 1.6;
+      margin-bottom: 0;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 28px;
+      padding: 14px 36px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 900;
+      text-decoration: none;
+      background: linear-gradient(135deg, #FF7A1A, #FF5B45);
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(255, 107, 0, 0.28);
+      transition: transform .15s, box-shadow .15s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(255, 107, 0, 0.36);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: #FF7A1A;
+      box-shadow: none;
+      border: 2px solid #FF7A1A;
+    }
+
+    .btn-ghost:hover { background: #FFF3E0; box-shadow: none; }
+
+    footer {
+      margin-top: 24px;
+      font-size: 12px;
+      color: #9CA3AF;
+      text-align: center;
+    }
+
+    footer a { color: #9CA3AF; text-decoration: none; }
+    footer a:hover { color: #FF7A1A; }
+
+    #state-loading, #state-success, #state-error { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div class="card-header">
+      <img
+        src="https://res.cloudinary.com/dqsacd9ez/image/upload/v1776962385/PawMatch_2_wzj2kr.png"
+        alt="PawMatch"
+      />
+    </div>
+
+    <div class="card-body">
+
+      <!-- Loading -->
+      <div id="state-loading">
+        <div class="icon-wrap icon-loading">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+        </div>
+        <h1>Verificando tu cuenta…</h1>
+        <p>Esto tarda solo un segundo.</p>
+      </div>
+
+      <!-- Success -->
+      <div id="state-success">
+        <div class="icon-wrap icon-success">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+        </div>
+        <h1>¡Cuenta verificada!</h1>
+        <p>Tu correo fue confirmado correctamente. Ya podés usar PawMatch con todas las funciones.</p>
+        <a href="/" class="btn">Volver al inicio</a>
+      </div>
+
+      <!-- Error -->
+      <div id="state-error">
+        <div class="icon-wrap icon-error">
+          <svg fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          </svg>
+        </div>
+        <h1 id="error-title">Enlace inválido</h1>
+        <p id="error-msg">El enlace ya fue utilizado o expiró. Si necesitás ayuda, contactanos.</p>
+        <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px;">
+          <a href="/" class="btn btn-ghost">Ir al inicio</a>
+          <a href="/soporte.html" class="btn">Soporte</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    © 2026 PawMatch ·
+    <a href="/privacidad.html">Privacidad</a> ·
+    <a href="/terminos.html">Términos</a>
+  </footer>
+
+  <script>
+    const BACKEND = 'https://petmatch-back-production.up.railway.app';
+
+    function show(id) {
+      ['state-loading', 'state-success', 'state-error'].forEach(s => {
+        document.getElementById(s).style.display = s === id ? 'block' : 'none';
+      });
+    }
+
+    async function verify() {
+      const params = new URLSearchParams(window.location.search);
+      const token  = params.get('token');
+
+      if (!token) {
+        document.getElementById('error-title').textContent = 'Enlace incompleto';
+        document.getElementById('error-msg').textContent =
+          'No encontramos el token de verificación en el enlace. Revisá el correo e intentá de nuevo.';
+        show('state-error');
+        return;
+      }
+
+      show('state-loading');
+
+      try {
+        const res = await fetch(
+          `${BACKEND}/auth/verify-email?token=${encodeURIComponent(token)}`,
+          { method: 'GET' }
+        );
+
+        if (res.ok) {
+          show('state-success');
+        } else {
+          const data = await res.json().catch(() => ({}));
+          document.getElementById('error-title').textContent = 'Enlace inválido o expirado';
+          document.getElementById('error-msg').textContent =
+            data.detail || 'El enlace ya fue utilizado o expiró. Si el problema continúa, contactanos.';
+          show('state-error');
+        }
+      } catch (_) {
+        document.getElementById('error-title').textContent = 'Error de conexión';
+        document.getElementById('error-msg').textContent =
+          'No pudimos conectarnos al servidor. Revisá tu conexión e intentá de nuevo.';
+        show('state-error');
+      }
+    }
+
+    verify();
+  </script>
+</body>
+</html>
